@@ -7,7 +7,7 @@
   <title>Case lab — When to Audit?</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./src/cases-ui.js"></script>
+  <script type="module" src="./src/cases-ui.js?v=2"></script>
 </head>
 <body>
   <header><nav class="wrap" aria-label="Main">
@@ -57,7 +57,7 @@
             <option value="zone">Clock offset remains unresolved</option>
             <option value="invoice">Total invoice value exceeds threshold</option>
           </select></label>
-          <div class="actions"><button class="primary" type="submit">Check response</button><button type="button" id="reset">Reset case</button></div>
+          <div class="actions"><button class="primary" type="submit">Check response</button><button type="button" id="reset-case">Reset case</button></div>
         </form>
         <div id="result" role="status"></div>
         <p class="hint">All six checks must pass. An unnecessary request is flagged separately. Your answers stay in this tab.</p>

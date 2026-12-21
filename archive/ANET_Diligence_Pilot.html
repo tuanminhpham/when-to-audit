@@ -35,7 +35,7 @@
 <label for="net">Revised receipts (USD)</label><input type="number" id="net" min="0" step="1" placeholder="Forecast after credit">
 <label for="rec">Memo recommendation</label><select required id="rec"><option value="">Choose an action</option><option value="Keep terms">Keep terms</option><option value="Escalate">Escalate</option><option value="Defer">Defer</option></select>
 <label for="fact">Decisive finding</label><select required id="fact"><option value="">Choose the supporting evidence</option><option value="health">Availability meets the target</option><option value="small">Shortfall, credit below review threshold</option><option value="large">Shortfall, credit meets review threshold</option><option value="zone">Clock offset remains unresolved</option><option value="invoice">Total invoice value exceeds threshold</option></select>
-<div class="btnline"><button class="primary" type="submit">Check response</button><button type="button" id="reset">Reset case</button></div>
+<div class="btnline"><button class="primary" type="submit">Check response</button><button type="button" id="reset-case">Reset case</button></div>
 </form>
 <div id="result" class="result" role="status"></div>
 <p class="small" style="margin-top:14px">The checker reports each field separately. A complete answer must also obtain necessary evidence. The efficiency check flags an avoidable request separately.</p>
@@ -89,7 +89,7 @@ function selectCase(i){
 }
 $("tabs").onclick=e=>{if(e.target.dataset.index!=null)selectCase(Number(e.target.dataset.index))};
 $("next").onclick=()=>selectCase((index+1)%cases.length);
-$("reset").onclick=()=>selectCase(index);
+$("reset-case").onclick=()=>selectCase(index);
 $("asks").onclick=e=>{
  if(!e.target.dataset.request||asked)return;
  const c=cases[index];asked=e.target.dataset.request;

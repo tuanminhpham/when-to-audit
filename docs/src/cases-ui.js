@@ -46,7 +46,7 @@ el('tabs').onclick = e => {
   if (c && c !== active) choose(c);
 };
 el('next').onclick = () => choose(cases[(cases.indexOf(active)+1) % cases.length]);
-el('reset').onclick = () => selectCase(active);
+el('reset-case').onclick = () => selectCase(active);
 el('asks').onclick = e => {
   const req = e.target.dataset.request;
   if (!req || asked) return;

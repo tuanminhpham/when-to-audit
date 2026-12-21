@@ -62,7 +62,7 @@ node --test
 node scripts/replay.js
 ```
 
-The [grader tests](tests/grader.test.js) compare the implementation with independently specified answer keys, check 40 single-field errors, exercise missing evidence, and verify all 1,440 minute offsets against a minute-by-minute overlap count. They also check the two-minute minimum, the $8,000 threshold and the distinction between blank and zero. The [replay tests](tests/replay.test.js) verify the three score pairs, invariant answers, affected cases and the single memo change.
+The [grader tests](tests/grader.test.js) compare the implementation with independently specified answer keys, check 40 single-field errors, exercise missing evidence, and verify all 1,440 minute offsets against a minute-by-minute overlap count. They also check the two-minute minimum, the $8,000 threshold and the distinction between blank and zero. The [form tests](tests/forms.test.js) guard against controls that would block a reset between cases. The [replay tests](tests/replay.test.js) verify the three score pairs, invariant answers, affected cases and the single memo change.
 
 For the full browser demo, serve the static files with Python 3 from the repository root.
 
@@ -70,7 +70,7 @@ For the full browser demo, serve the static files with Python 3 from the reposit
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) or [the case lab](http://127.0.0.1:8000/cases.html#C). Use an HTTP server for the JavaScript modules. The [original single-file pilot](archive/ANET_Diligence_Pilot.html) also works offline when downloaded and opened directly. It contains the original analyst exercise, before the shared-error replay was added.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) or [the case lab](http://127.0.0.1:8000/cases.html#C). Use an HTTP server for the JavaScript modules. The [single-file pilot](archive/ANET_Diligence_Pilot.html) also works offline when downloaded and opened directly. It contains the original analyst exercise with a fix for resetting the form between cases.
 
 ## Research scope
 

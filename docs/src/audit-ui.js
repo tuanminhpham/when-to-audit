@@ -24,7 +24,7 @@ function inspect(rows) {
   el('case-heading').textContent = 'Case ' + c.id + ' · ' + c.note;
   el('try').href = './cases.html#' + c.id;
   const info = key.mins == null
-    ? 'The clock certificate is unavailable. Neither the credit nor the action can be established.'
+    ? 'The certificate leaves the UTC offset unresolved. Defer the decision and leave the figures blank.'
     : (c.tz === 'recover' ? 'The clock certificate confirms UTC. ' : '') +
       key.mins + ' qualifying minutes. Eligible fee ' + money(c.fee) +
       (c.extra ? '. Excluded installation fee ' + money(c.extra) : '') +
