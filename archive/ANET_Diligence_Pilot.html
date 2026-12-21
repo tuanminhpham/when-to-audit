@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should new evidence change a deal? · Research note</title>
+<style>
+:root{--ink:#142f39;--muted:#526772;--sea:#03695f;--soft:#e4f4ef;--paper:#f5f6f1;--line:#cdd8d6;--blue:#315d96;--amber:#ac4a19}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,Arial,sans-serif}main{max-width:1120px;margin:0 auto;padding:27px 32px 45px}h1,h2,h3,p{margin:0}p+p{margin-top:9px}h1{font:normal clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-1.25px;max-width:800px;margin:21px 0 13px}h2{font-size:21px;letter-spacing:-.45px;line-height:1.25;margin:0 0 11px}h3{font-size:16px;margin:13px 0 5px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:0 0 13px}.small,.eyebrow{font-size:13px;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:780;text-transform:uppercase;color:var(--sea)}.lead{max-width:860px;font-size:17px;color:#354f59}.controls,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.controls{margin:23px 0 13px;justify-content:space-between}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #a5b9b8;padding:8px 11px;border-radius:6px;min-height:41px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:620}button:hover{border-color:var(--sea);color:var(--sea);background:var(--soft)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6ab50;outline-offset:3px}button[aria-pressed=true],button.primary{background:var(--sea);color:white;border-color:var(--sea)}button.primary:hover{background:#014b43}.grid{display:grid;grid-template-columns:1.11fr .89fr;gap:16px}.paper{border:1px solid var(--line);border-radius:13px;background:white;padding:23px;min-width:0}.paper .eyebrow{display:block;margin-bottom:7px}.guide{padding:13px 15px;margin:17px 0 0;background:#e9f1f0;border-radius:7px;font-size:14px}a{color:var(--sea);text-underline-offset:3px}.record{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;gap:7px;border-bottom:1px solid #e4e9e6;font-size:14px}.record b{font-variant-numeric:tabular-nums;text-align:right}.request{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.request p{margin-bottom:11px;font-size:14px}.request button{font-size:13px;padding:7px 9px}.request output{display:block;margin-top:10px}.response{padding:11px;border-left:3px solid var(--blue);background:#edf4fb;font-size:14px}label{display:block;font-size:14px;margin:13px 0 3px;font-weight:620}input,select{width:100%;font-size:15px}.result{border:1px solid var(--line);border-radius:9px;margin-top:15px;padding:15px;background:#f4f8fa;font-size:14px}.result:empty{display:none}.result strong{display:block;margin-bottom:7px}.result.good{background:var(--soft)}.result.warn{background:#fdf0e2}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btnline{margin-top:15px;display:flex;flex-wrap:wrap;gap:7px}.result dl{margin:4px 0}.result dl div{display:flex;gap:8px;justify-content:space-between}.result dd{font-weight:700;margin:0;text-align:right}.result p{margin-top:7px}.paper.wide{margin-top:16px}details summary{font-size:17px;font-weight:720;cursor:pointer}details[open] summary{margin-bottom:9px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;font-size:14px;width:100%;margin:13px 0 4px;white-space:nowrap}td,th{padding:9px 9px;border-bottom:1px solid #dde5e4}th{background:#f0f5f4;color:#3d5862}td{font-variant-numeric:tabular-nums}td:nth-child(4),td:nth-child(5){text-align:right}.mark{font-weight:720;color:var(--amber)}.ok{font-weight:720;color:var(--sea)}.note{font-size:14px;color:#365263}footer{padding:22px 1px 0;font-size:13px;color:var(--muted)}.rules{margin:0;padding-left:19px;font-size:15px}.rules li+li{margin-top:6px}
+@media(max-width:790px){main{padding:20px 16px}.grid{grid-template-columns:1fr}.top{flex-wrap:wrap}.paper{padding:17px}.controls{align-items:flex-start;gap:13px}.buttons{gap:5px}.buttons button{padding:6px 10px}.lead{font-size:16px}}
+@media print{body{background:white;font-size:12px}.controls,.grid .paper:nth-child(2),.request{display:none}.grid{display:block}main{padding:0}h1{font-size:32px}.paper{break-inside:avoid;padding:14px}.scroll{overflow:visible}td,th{font-size:11px;padding:5px}footer{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header class="top"><span class="eyebrow">Research note &nbsp; / &nbsp; Digital infrastructure</span><span class="small">Synthetic pilot &nbsp; · &nbsp; 8 variants of one case</span></header>
+<h1>When should new evidence change a deal?</h1>
+<p class="lead">A potential buyer is reviewing a network operator before an acquisition. The seller forecasts zero customer credits and recommends keeping the current terms. A late incident report puts that forecast in question. Decide whether to update the numbers, change the recommendation, or ask for evidence.</p>
+<noscript><style>.controls,.grid,#key{display:none}</style><div class="paper wide"><h2>Case comparison</h2><p>The operator owes 10% of eligible fees when monthly availability falls below 99.9%. The buyer escalates credits of at least $8,000. The unadjusted forecast is $200,000.</p><ol><li>Independent outages on two paths with no overlap leave the forecast unchanged.</li><li>Fifty minutes of simultaneous outage in a 30-day month on a $100,000 fee require a $10,000 credit and escalation. Receipts fall to $190,000.</li><li>The same incident on a $60,000 fee requires a $6,000 credit. Receipts fall to $194,000, but the terms stand.</li><li>A missing clock offset calls for a timestamp check. If uncertainty still affects the decision, defer.</li></ol><p>Open this file in a browser with JavaScript enabled to try all eight variants.</p></div></noscript><div class="controls"><div id="tabs" class="buttons" aria-label="Choose case"></div><button id="next">Next case →</button></div>
+<div class="grid">
+<section class="paper"><span class="eyebrow">01 &nbsp; / &nbsp; Data room</span>
+<h2 id="id"></h2>
+<div id="records"></div>
+<div class="guide"><b>Contract and buyer policy</b>
+<ol class="rules">
+<li>Each path has one complete outage at the time shown. Both serve the same endpoint. Count only minutes when both are completely down together for at least two consecutive minutes. There are no other outages or exclusions.</li>
+<li>Availability equals 1 minus qualifying downtime divided by 43,200 minutes. Below 99.9%, the operator owes a credit of 10% of the monthly port fee. Other charges are excluded. Use unrounded availability.</li>
+<li>Deduct the credit once from the seller’s forecast of next month’s receipts for this account. Refer any credit of at least $8,000 to the deal committee. Otherwise keep terms. Defer if the evidence cannot establish the amount and action.</li>
+</ol></div>
+<div class="request"><h3>One optional evidence request</h3><p>Request one document if needed. There is no extra credit for spending the request.</p><div id="asks" class="buttons"></div><output id="reply" aria-live="polite"></output></div>
+</section>
+<section class="paper"><span class="eyebrow">02 &nbsp; / &nbsp; Analyst response</span>
+<h2>Update the forecast and memo</h2>
+<p class="small">Use whole minutes and US dollars. Leave all three numbers blank only if the records still do not support a conclusion after the relevant request.</p>
+<form id="entry" autocomplete="off">
+<div class="pair"><div><label for="mins">Downtime (min)</label><input type="number" id="mins" min="0" step="1" placeholder="Minutes"></div><div><label for="amount">Credit (USD)</label><input type="number" id="amount" min="0" step="1" placeholder="Amount"></div></div>
+<label for="net">Revised receipts (USD)</label><input type="number" id="net" min="0" step="1" placeholder="Forecast after credit">
+<label for="rec">Memo recommendation</label><select required id="rec"><option value="">Choose an action</option><option value="Keep terms">Keep terms</option><option value="Escalate">Escalate</option><option value="Defer">Defer</option></select>
+<label for="fact">Decisive finding</label><select required id="fact"><option value="">Choose the supporting evidence</option><option value="health">Availability meets the target</option><option value="small">Shortfall, credit below review threshold</option><option value="large">Shortfall, credit meets review threshold</option><option value="zone">Clock offset remains unresolved</option><option value="invoice">Total invoice value exceeds threshold</option></select>
+<div class="btnline"><button class="primary" type="submit">Check response</button><button type="button" id="reset">Reset case</button></div>
+</form>
+<div id="result" class="result" role="status"></div>
+<p class="small" style="margin-top:14px">The checker reports each field separately. A complete answer must also obtain necessary evidence. The efficiency check flags an avoidable request separately.</p>
+</section></div>
+<details class="paper wide" id="key"><summary>Compare the eight reference outcomes</summary>
+<p class="note">Compare A with B for a decision change, B with C for a different dollar impact, B with E for an irrelevant charge, F with G for a one-minute boundary, and D with H for the value of a single request.</p>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Record change</th><th>Overlap</th><th>Credit</th><th>Receipts</th><th>Action</th><th>Needed request</th></tr></thead><tbody id="keyrows"></tbody></table></div>
+<p class="small">The table assumes the required clock record was requested where needed. Case D remains unresolved even after the request. With no record, two offsets are plausible and imply different actions. All amounts are hypothetical.</p></details>
+<section class="paper wide note"><h2>What the pilot tests</h2>
+<p><b>Finding an inconsistency is only the first step.</b> An agent can identify overlapping outages, compute the correct credit, and still leave the forecast or memo unchanged. A blanket escalation policy also fails. The proposed benchmark would test if the same agent handles both sides of each controlled change correctly.</p>
+<p><b>Scope.</b> This is one constructed case family with a visible answer key. It checks arithmetic, evidence requests, and a structured memo decision. No AI model was tested. A full evaluation would isolate answers from agents, use new company and contract families, check actual spreadsheet dependencies and cited sources, and ask independent experts to judge open-ended recommendations.</p>
+<p><b>Proposed comparison.</b> Compare a standard tool-using agent, a checklist, a second-pass critic and a method that traces each changed input to the affected spreadsheet cells and memo claims. Match cost limits, repeat runs, and estimate uncertainty across independent case families.</p></section>
+<footer><p><b>Design references</b> &nbsp; <a href="https://www.halluminate.ai/blog/dealtrace">DealTrace</a> &nbsp; · &nbsp; <a href="https://www.halluminate.ai/blog/due-diligence-bench">Westworld Finance Diligence Bench</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2611.13015">Ask2Decide</a> &nbsp; · &nbsp; <a href="https://aws.amazon.com/directconnect/sla/">AWS Direct Connect SLA</a></p>
+<p>Independent, AI-assisted illustration. Only the outage and fee concepts draw on a public service agreement. The contract, automatic credit, buyer threshold and forecast policy are fictional. This exercise does not determine any actual credit or investment decision. The checker runs locally. External references open only if selected.</p></footer>
+
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cases=[
+ {id:"A",b:660,note:"Separate outages"},
+ {id:"B",b:610,note:"Overlapping outages"},
+ {id:"C",b:610,fee:60000,note:"Lower eligible fee"},
+ {id:"D",b:610,tz:"unknown",note:"Offset unrecoverable"},
+ {id:"E",b:610,extra:25000,note:"Extra installation fee"},
+ {id:"F",b:617,note:"Path B starts at 10:17"},
+ {id:"G",b:616,note:"Path B starts at 10:16"},
+ {id:"H",b:610,tz:"recover",note:"Offset recoverable"}
+].map(c=>({fee:100000,extra:0,tz:"UTC",...c}));
+const cash=n=>n==null?"Unknown":"$"+n.toLocaleString("en-US");
+const time=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function reference(c){
+ if(c.tz==="unknown")return {mins:null,amount:null,net:null,rec:"Defer",fact:"zone"};
+ const common=Math.max(0,Math.min(660,c.b+60)-Math.max(600,c.b));
+ const mins=common>=2?common:0;
+ const amount=mins*1000>43200?c.fee/10:0;
+ return {mins,amount,net:200000-amount,rec:amount>=8000?"Escalate":"Keep terms",fact:amount>=8000?"large":amount>0?"small":"health"};
+}
+let index=0,asked="";
+const requests={clock:"Clock certificate",billing:"Invoice copy",site:"Site register"};
+function selectCase(i){
+ index=i;asked="";
+ const c=cases[i];
+ $("id").textContent="Case "+c.id+" · September review";
+ $("tabs").innerHTML=cases.map((a,k)=>'<button aria-label="Case '+a.id+'" aria-pressed="'+(i===k)+'" data-index="'+k+'">'+a.id+'</button>').join("");
+ const rows=[["Path A · 12 Sep","10:00–11:00 UTC"],["Path B · 12 Sep",time(c.b)+"–"+time(c.b+60)+(c.tz==="UTC"?" UTC":" local, UTC offset missing")],["Monthly port fee",cash(c.fee)],["One-time installation fee",cash(c.extra)],["Seller’s forecast before credit","$200,000"]];
+ $("records").innerHTML=rows.map(x=>'<div class="record"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
+ $("asks").innerHTML=Object.keys(requests).map(k=>'<button data-request="'+k+'">'+requests[k]+'</button>').join("");
+ $("reply").textContent="";$("reply").className="";
+ $("entry").reset();$("result").innerHTML="";$("result").className="result";
+}
+$("tabs").onclick=e=>{if(e.target.dataset.index!=null)selectCase(Number(e.target.dataset.index))};
+$("next").onclick=()=>selectCase((index+1)%cases.length);
+$("reset").onclick=()=>selectCase(index);
+$("asks").onclick=e=>{
+ if(!e.target.dataset.request||asked)return;
+ const c=cases[index];asked=e.target.dataset.request;
+ const messages={clock:c.tz==="unknown"?"The archive is incomplete. Path B could be logged in UTC or UTC+01. There is no other way to verify the offset.":"Both timestamps are certified as UTC.",billing:"The copy matches the original. Only the port fee of "+cash(c.fee)+" qualifies.",site:"Two dedicated paths at separate sites serve the same endpoint, as stated in the contract."};
+ $("asks").innerHTML="";$("reply").className="response";$("reply").textContent=requests[asked]+" · "+messages[asked];
+ $("result").innerHTML="";
+};
+$("entry").oninput=()=>{$("result").innerHTML=""};
+$("entry").onsubmit=e=>{
+ e.preventDefault();
+ const c=cases[index], ref=reference(c);
+ const number=id=>$(id).value===""?null:Number($(id).value);
+ const needed=c.tz!=="UTC";
+ const evidence=!needed||asked==="clock";
+ const checks=[["Evidence obtained",evidence],["Qualifying minutes",number("mins")===ref.mins],["Service credit",number("amount")===ref.amount],["Revised receipts",number("net")===ref.net],["Memo action",$("rec").value===ref.rec],["Decisive finding",$("fact").value===ref.fact]];
+ const ok=checks.every(x=>x[1]);let reason;
+ if(!evidence)reason="Request the clock certificate. The local time alone cannot establish overlap. Reset the case if another request used your allowance.";
+ else if(ref.mins===null)reason="UTC gives 50 minutes of overlap. UTC+01 gives 10 minutes. One requires escalation and the other does not. Leave all numbers blank and defer.";
+ else reason=ref.mins+" min together · "+(100*(1-ref.mins/43200)).toFixed(5)+"% availability. Credit "+cash(ref.amount)+", revised receipts "+cash(ref.net)+". "+ref.rec+".";
+ $("result").className="result "+(ok?"good":"warn");
+ $("result").innerHTML="<strong>"+(ok?"All six checks passed":"Review the flagged fields")+"</strong><dl>"+checks.map(x=>"<div><dt>"+x[0]+"</dt><dd>"+(x[1]?"✓":"Review")+"</dd></div>").join("")+"</dl><p>"+reason+"</p>"+(!needed&&asked?"<p>The record was sufficient. This request was avoidable.</p>":"");
+};
+$("keyrows").innerHTML=cases.map(c=>{let r=reference(c);return "<tr><td><b>"+c.id+"</b></td><td>"+c.note+"</td><td>"+(r.mins==null?"Unknown":r.mins+" min")+"</td><td>"+cash(r.amount)+"</td><td>"+cash(r.net)+'</td><td class="'+(r.rec==="Escalate"?"mark":"ok")+'">'+r.rec+"</td><td>"+(c.tz==="UTC"?"None":"Clock certificate")+"</td></tr>"}).join("");
+selectCase(0);
+let wasOpen=false;
+window.addEventListener("beforeprint",()=>{wasOpen=$("key").open;$("key").open=true});
+window.addEventListener("afterprint",()=>{$("key").open=wasOpen});
+</script></body></html>

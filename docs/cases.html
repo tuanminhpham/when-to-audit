@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review synthetic outage logs, apply a fictional service contract and check your investment memo against six criteria.">
+  <title>Case lab — When to Audit?</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/cases-ui.js"></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Main">
+    <a href="./" class="brand"><img src="./mark.svg" alt="" width="34" height="34">When to Audit?</a>
+    <div class="pages"><a href="./">Audit replay</a><a href="./cases.html" aria-current="page">Case lab</a></div>
+    <a class="code" href="https://github.com/tuanminhpham/when-to-audit">GitHub ↗</a>
+  </nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">Case lab &nbsp; / &nbsp; One synthetic acquisition</p>
+      <h1>Should the buyer change the deal?</h1>
+      <p class="lead">The seller expects no service credits. Check a late incident report, update the cash forecast and advise the buyer. This lab uses the verified contract rule.</p>
+    </div>
+    <noscript>Enable JavaScript or read the <a href="https://github.com/tuanminhpham/when-to-audit#readme">case table</a>.</noscript>
+    <div class="row nav-cases"><div id="tabs" aria-label="Choose a case" role="group"></div><button id="next">Next case →</button></div>
+    <div class="grid lab">
+      <section class="card">
+        <p class="kicker">01 / Data room</p><h2 id="id"></h2>
+        <dl id="records"></dl>
+        <h3>Contract and buyer policy</h3>
+        <ol class="rules">
+          <li>Both paths serve one endpoint. Each has a single outage on 12 September. Count only minutes when both are down together for at least two consecutive minutes.</li>
+          <li>Monthly availability = 1 − qualifying minutes / 43,200. Below 99.9%, credit 10% of the monthly port fee. Exclude installation. Compare before rounding.</li>
+          <li>Subtract the credit once from next month’s receipts. Escalate credits of $8,000 or more. Otherwise keep terms. Defer if the decisive evidence remains unavailable.</li>
+        </ol>
+        <div class="request"><h3>Request one document</h3>
+          <p class="hint">Optional. Use your one request only if the records are insufficient.</p>
+          <div id="asks"></div><output id="reply" aria-live="polite"></output>
+        </div>
+      </section>
+      <section class="card">
+        <p class="kicker">02 / Analyst response</p><h2>Forecast and memo</h2>
+        <p class="hint">Use whole minutes and US dollars. If the critical evidence is still missing after your request, leave all three numbers blank.</p>
+        <form id="entry" autocomplete="off">
+          <div class="pair">
+            <label>Downtime (min)<input type="number" id="mins" min="0" step="1" placeholder="Minutes"></label>
+            <label>Credit (USD)<input type="number" id="amount" min="0" step="1" placeholder="Amount"></label>
+          </div>
+          <label>Revised receipts (USD)<input type="number" id="net" min="0" step="1" placeholder="Forecast after credit"></label>
+          <label>Memo recommendation<select required id="rec">
+            <option value="">Choose an action</option><option>Keep terms</option><option>Escalate</option><option>Defer</option>
+          </select></label>
+          <label>Decisive finding<select required id="fact">
+            <option value="">Choose the supporting evidence</option><option value="health">Availability meets the target</option>
+            <option value="small">Shortfall, credit below review threshold</option>
+            <option value="large">Shortfall, credit meets review threshold</option>
+            <option value="zone">Clock offset remains unresolved</option>
+            <option value="invoice">Total invoice value exceeds threshold</option>
+          </select></label>
+          <div class="actions"><button class="primary" type="submit">Check response</button><button type="button" id="reset">Reset case</button></div>
+        </form>
+        <div id="result" role="status"></div>
+        <p class="hint">All six checks must pass. An unnecessary request is flagged separately. Your answers stay in this tab.</p>
+      </section>
+    </div>
+    <details class="card" id="key"><summary>Compare the eight reference outcomes</summary>
+      <p>Compare B with C for a financial change, B with E for an irrelevant charge, F with G for a one-minute boundary and D with H for the value of a clock certificate.</p>
+      <div class="scroll"><table><thead><tr><th>Case</th><th>Record change</th><th>Minutes</th><th>Credit</th><th>Receipts</th><th>Action</th><th>Required evidence</th></tr></thead><tbody id="keyrows"></tbody></table></div>
+      <p class="hint">The key assumes that the analyst obtained any necessary evidence. The clock remains uncertain in D. All amounts and contract terms are fictional.</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>Independent research prototype · Synthetic data only</span><a href="./">Return to audit replay →</a></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay a grading error across eight synthetic diligence cases. Compare fixing one grade with correcting a shared rule.">
+  <title>When to Audit? — Shared grading errors</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/audit-ui.js"></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Main">
+    <a href="./" class="brand"><img src="./mark.svg" alt="" width="34" height="34">When to Audit?</a>
+    <div class="pages"><a href="./" aria-current="page">Audit replay</a><a href="./cases.html">Case lab</a></div>
+    <a class="code" href="https://github.com/tuanminhpham/when-to-audit">GitHub ↗</a>
+  </nav></header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">Financial due diligence &nbsp; / &nbsp; Synthetic experiment</p>
+      <h1>One grading error can reverse a ranking.</h1>
+      <p class="lead">Two scripts answer eight versions of the same acquisition case. Keep their answers fixed and change only how you grade them.</p>
+    </div>
+    <noscript>This interactive replay needs JavaScript. The <a href="https://github.com/tuanminhpham/when-to-audit#readme">README</a> includes the results and case table.</noscript>
+    <section class="stage" aria-label="Replay stage">
+      <button data-stage="faulty" aria-pressed="true"><span>1</span>Faulty grader</button>
+      <button data-stage="local" aria-pressed="false"><span>2</span>Fix case C</button>
+      <button data-stage="shared" aria-pressed="false"><span>3</span>Fix shared rule</button>
+    </section>
+    <div class="grid replay">
+      <section class="card score">
+        <div class="row"><h2>Cases passed</h2><span class="chip">Fixed responses</span></div>
+        <div id="scores" aria-live="polite" aria-atomic="true"></div>
+        <p class="hint">Select a letter to inspect a case. Each mark shows whether the entire response passed.</p>
+        <div id="matrix"></div>
+        <div class="row legend"><span><i class="pass">✓</i> Pass</span><span><i class="fail">×</i> Fail</span><span id="corrected"></span></div>
+      </section>
+      <section class="card story">
+        <p class="kicker" id="step"></p><h2 id="caption"></h2>
+        <p id="explain"></p>
+        <div id="formula"></div>
+        <button id="advance" class="primary"></button>
+      </section>
+    </div>
+    <section class="card inspector" aria-labelledby="case-heading">
+      <div class="row"><h2 id="case-heading"></h2><a id="try" class="arrow">Solve this case →</a></div>
+      <p id="evidence"></p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Response</th><th scope="col">Credit</th><th scope="col">Revised receipts</th><th scope="col">Memo</th><th scope="col">Verdict</th></tr></thead>
+        <tbody id="inspection"></tbody>
+      </table></div>
+      <p class="hint" id="detail"></p>
+    </section>
+    <section class="reading">
+      <h2>What would another run tell us?</h2>
+      <p>Regrading the same answers with the same faulty rule repeats the mistake. A new run can reveal variation in an agent, but it cannot establish that the rule is valid. An audit checks the rule against the contract and identifies which earlier judgments need review.</p>
+      <p>Here, Script 1 uses the eligible fee. Script 2 shares the original grader’s mistake. The reversal is deliberate. A defect that affects both scripts equally might leave their ranking unchanged.</p>
+      <details>
+        <summary>Assumptions and limits</summary>
+        <p>This is one synthetic case family and two scripted sets of responses. The scores illustrate a mechanism. They measure neither AI model performance nor evaluation cost savings. A real audit would also require independent evidence, reviewer time and rescoring costs.</p>
+        <p>All six checks must pass. The table highlights the financial fields. In D and H, both scripts request the clock certificate. The reference key is visible in the <a href="./cases.html#key">case lab</a>.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Independent research prototype · Synthetic data only</span><a href="https://github.com/tuanminhpham/when-to-audit#readme">Methods and tests ↗</a></footer>
+</body>
+</html>
